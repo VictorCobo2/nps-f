@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>Cerrar sesión</h2>
+
+<mat-dialog-content class="dialog-content">
+  <p>¿Seguro que deseas cerrar sesión?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button
+    mat-stroked-button
+    color="primary"
+    class="btn-cancel"
+    (click)="close(false)"
+  >
+    Cancelar
+  </button>
+
+  <button
+    mat-stroked-button
+    color="primary"
+    class="btn-confirm"
+    (click)="close(true)"
+  >
+    Confirmar
+  </button>
+</mat-dialog-actions>

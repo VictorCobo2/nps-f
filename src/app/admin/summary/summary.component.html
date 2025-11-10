@@ -1,0 +1,105 @@
+<div class="wrap">
+  <mat-card class="head">
+    <div class="left">
+      <div class="title">
+        <mat-icon>assessment</mat-icon>
+        <div>
+          <h2>Resultados NPS</h2>
+          <small *ngIf="summary">Encuesta activa: {{ summary.question }}</small>
+          <small *ngIf="!summary && !loading && !errorMessage"
+            >No hay encuesta activa.</small
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button
+        mat-stroked-button
+        color="primary"
+        (click)="load()"
+        [disabled]="loading"
+      >
+        <mat-icon>refresh</mat-icon>&nbsp;Actualizar
+      </button>
+    </div>
+  </mat-card>
+
+  <mat-card *ngIf="loading" class="loading">
+    <mat-icon>hourglass_top</mat-icon> Cargando…
+  </mat-card>
+
+  <mat-card *ngIf="errorMessage && !loading" class="error">
+    <mat-icon color="warn">error</mat-icon> {{ errorMessage }}
+  </mat-card>
+
+  <mat-card *ngIf="summary && !loading" class="content">
+    <div class="nps-box" matTooltip="(Promotores - Detractores) / Total * 100">
+      <div class="nps-label">NPS</div>
+      <ng-container *ngIf="summary as s; else noData">
+        <div class="nps-value" [ngClass]="npsClass(summary!.nps)">
+          {{ summary!.nps | number : "1.2-2" }}
+        </div>
+        <div class="kpi">
+          <div class="num">{{ s.promoters }}</div>
+        </div>
+      </ng-container>
+
+      <ng-template #noData>
+        <div class="placeholder">No hay encuesta activa.</div>
+      </ng-template>
+      <small class="nps-scale">Escala -100 a 100</small>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="name">
+          <mat-icon color="primary">sentiment_very_satisfied</mat-icon>
+          Promotores
+        </div>
+        <div class="num">{{ summary.promoters }}</div>
+        <mat-progress-bar
+          mode="determinate"
+          [value]="pct(summary.promoters, summary.totalVotes)"
+        ></mat-progress-bar>
+        <small>{{ pct(summary.promoters, summary.totalVotes) }}%</small>
+      </div>
+
+      <div class="kpi">
+        <div class="name">
+          <mat-icon color="accent">sentiment_neutral</mat-icon>
+          Pasivos
+        </div>
+        <div class="num">{{ summary.passives }}</div>
+        <mat-progress-bar
+          color="accent"
+          mode="determinate"
+          [value]="pct(summary.passives, summary.totalVotes)"
+        ></mat-progress-bar>
+        <small>{{ pct(summary.passives, summary.totalVotes) }}%</small>
+      </div>
+
+      <div class="kpi">
+        <div class="name">
+          <mat-icon color="warn">sentiment_dissatisfied</mat-icon>
+          Detractores
+        </div>
+        <div class="num">{{ summary.detractors }}</div>
+        <mat-progress-bar
+          color="warn"
+          mode="determinate"
+          [value]="pct(summary.detractors, summary.totalVotes)"
+        ></mat-progress-bar>
+        <small>{{ pct(summary.detractors, summary.totalVotes) }}%</small>
+      </div>
+
+      <div class="kpi total">
+        <div class="name">
+          <mat-icon>how_to_vote</mat-icon>
+          Total votos
+        </div>
+        <div class="num">{{ summary.totalVotes }}</div>
+      </div>
+    </div>
+  </mat-card>
+</div>

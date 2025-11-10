@@ -1,0 +1,51 @@
+<div class="voter-wrap">
+  <mat-card class="voter-card">
+    <mat-card-header class="mb-2">
+      <div class="avatar"><mat-icon>thumb_up</mat-icon></div>
+      <div class="ml-3">
+        <mat-card-title>Encuesta NPS</mat-card-title>
+        <mat-card-subtitle *ngIf="!alreadyVoted">Califica de 0 a 10</mat-card-subtitle>
+        <mat-card-subtitle *ngIf="alreadyVoted">Ya registraste tu voto</mat-card-subtitle>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <h3 class="question">{{ survey?.description }}</h3>
+
+      <div *ngIf="loading" class="center">
+        <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
+      </div>
+
+      <ng-container *ngIf="!loading">
+        <div *ngIf="alreadyVoted" class="already">
+          <div class="badge">
+            <mat-icon>check_circle</mat-icon>
+            <span>Tu voto: <b>{{ previousScore }}</b> / 10</span>
+          </div>
+          <div class="note" *ngIf="votedAt">Fecha: {{ votedAt | date:'short' }}</div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!alreadyVoted">
+            <div class="scale">
+            <span>0</span>
+
+            <mat-slider min="0" max="10" step="1" [discrete]="true" class="flex-1">
+                <input matSliderThumb formControlName="score" />
+            </mat-slider>
+
+            <span>10</span>
+            </div>
+
+          <div class="current">Puntaje seleccionado: <b>{{ form.value.score }}</b></div>
+
+          <button mat-raised-button color="primary" class="w-full"
+                  type="submit" [disabled]="form.invalid || submitting">
+            <mat-progress-spinner *ngIf="submitting" mode="indeterminate" diameter="20" class="mr-2"></mat-progress-spinner>
+            <span *ngIf="!submitting">Votar</span>
+            <span *ngIf="submitting">Enviando…</span>
+          </button>
+        </form>
+      </ng-container>
+    </mat-card-content>
+  </mat-card>
+</div>

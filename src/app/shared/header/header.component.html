@@ -1,0 +1,9 @@
+<mat-toolbar color="primary" class="header">
+  <span class="brand">NPS</span>
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="isAuthenticated">
+    <span class="username">Hola, {{ username }}</span>
+    <button mat-button (click)="logout()" [disabled]="loggingOut">Cerrar sesión</button>
+  </ng-container>
+</mat-toolbar>

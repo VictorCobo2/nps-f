@@ -1,0 +1,104 @@
+<div class="auth-wrap">
+  <div class="auth-container">
+    <!-- Lado izquierdo -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Bienvenido de nuevo</h1>
+        <p>
+          Inicia sesión para continuar y acceder a la plataforma de encuestas NPS.
+        </p>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path
+          d="M0,224L48,224C96,224,192,224,288,213.3C384,203,480,181,576,176C672,171,768,181,864,202.7C960,224,1056,256,1152,261.3C1248,267,1344,245,1392,234.7L1440,224L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+        </path>
+      </svg>
+    </section>
+
+    <!-- Lado derecho (tarjeta de login) -->
+    <section class="panel">
+      <mat-card class="login-card">
+        <mat-card-header class="card-header">
+          <div class="avatar" aria-hidden="true">
+            <mat-icon>how_to_vote</mat-icon>
+          </div>
+          <div>
+            <mat-card-title>Iniciar sesión</mat-card-title>
+            <mat-card-subtitle>Usa tus credenciales para continuar</mat-card-subtitle>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div *ngIf="errorMessage" class="error-wrap">
+            <mat-error>{{ errorMessage }}</mat-error>
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="submit()" autocomplete="off" novalidate>
+            <mat-form-field class="w-full mb-3">
+              <mat-label>Usuario</mat-label>
+              <input
+                matInput
+                formControlName="username"
+                required
+                autocomplete="username"
+                spellcheck="false"
+                placeholder="Pepito"
+              />
+              <mat-icon matSuffix>person</mat-icon>
+              <mat-error *ngIf="form.get('username')?.hasError('required')">
+                El usuario es obligatorio
+              </mat-error>
+              <mat-error *ngIf="form.get('username')?.hasError('minlength')">
+                Mínimo 3 caracteres
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="w-full mb-4">
+              <mat-label>Contraseña</mat-label>
+              <input
+                matInput
+                [type]="hidePassword ? 'password' : 'text'"
+                formControlName="password"
+                required
+                autocomplete="current-password"
+                placeholder="Tu contraseña"
+              />
+              <button
+                type="button"
+                mat-icon-button
+                matSuffix
+                (click)="hidePassword = !hidePassword"
+                [attr.aria-label]="hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+              >
+                <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+              </button>
+              <mat-error *ngIf="form.get('password')?.hasError('required')">
+                La contraseña es obligatoria
+              </mat-error>
+              <mat-error *ngIf="form.get('password')?.hasError('minlength')">
+                Mínimo 8 caracteres
+              </mat-error>
+            </mat-form-field>
+
+            <button
+              class="w-full"
+              mat-raised-button
+              color="primary"
+              type="submit"
+              [disabled]="form.invalid || loading"
+            >
+              <mat-progress-spinner
+                *ngIf="loading"
+                mode="indeterminate"
+                diameter="20"
+                class="mr-2"
+              ></mat-progress-spinner>
+              <span *ngIf="!loading">Iniciar sesión</span>
+              <span *ngIf="loading">Ingresando...</span>
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </section>
+  </div>
+</div>
